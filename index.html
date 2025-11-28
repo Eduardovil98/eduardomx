@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eduardo | Portafolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portafolio de Eduardo - Machine Learning, Computer Vision, OCR, Automatización e Ingeniería." />
+  <style>
+    :root {
+      --bg: #070b10;
+      --bg-alt: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+      --radius-xl: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .title-block h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.03em;
+    }
+
+    .title-block h1 span {
+      color: var(--accent);
+    }
+
+    .title-block h2 {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .title-block p {
+      max-width: 520px;
+      margin-top: 8px;
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    nav a.primary {
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #0b1120;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    nav a.primary:hover {
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+      transform: translateY(-1px);
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: flex-start;
+      }
+    }
+
+    section {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.88));
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    section h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+    }
+
+    .timeline-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .timeline-item-badge {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .timeline-item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tech {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-card {
+      padding: 11px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+    }
+
+    .project-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.7);
+      border: 1px solid rgba(59, 130, 246, 0.7);
+      color: #dbeafe;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-bottom: 6px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .link {
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .skill-card {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(55, 65, 81, 0.9);
+    }
+
+    .skill-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .skill-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    footer a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Hola, soy <span>Eduardo</span></h1>
+        <h2>Machine Learning · Computer Vision · Automatización</h2>
+        <p>
+          Ingeniero enfocado en desarrollar soluciones de inteligencia artificial para entornos industriales:
+          segmentación de información en documentos, OCR avanzado, análisis de fallas, automatización con robots,
+          y generación de geometría en herramientas CAE.
+        </p>
+        <div class="pill-row">
+          <div class="pill">Python · C · C++ · R</div>
+          <div class="pill">Deep Learning · OCR · UNET · ResNet</div>
+          <div class="pill">Abaqus · FreeCAD · RoboDK</div>
+          <div class="pill">PCBs · ODB++ · Gerber</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#proyectos" class="primary">Ver proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#skills">Skills</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Columna izquierda: Proyectos -->
+      <section id="proyectos">
+        <h3>Proyectos seleccionados</h3>
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <div class="project-title-row">
+              <div class="project-title">
+                Segmentación de modos de falla y sistema de retroalimentación
+              </div>
+              <div class="project-tag">Computer Vision</div>
+            </div>
+            <p class="project-desc">
+              Segmentación automática de secciones clave en hojas de checklist industriales (modos de falla, número de serie,
+              sistema de retroalimentación) utilizando UNET con transfer learning sobre ResNet18.
+            </p>
+            <div class="tech-list">
+              <span class="tech">Python</span>
+              <span class="tech">PyTorch</span>
+              <span class="tech">UNET</span>
+              <span class="tech">ResNet18</span>
+            </div>
+            <div class="project-links">
+              <!-- Reemplaza los # con tus URLs -->
+              <a class="link" href="#" target="_blank">Repositorio</a>
+              <a class="link" href="#" target="_blank">Demo / Resultados</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-title-row">
+              <div class="project-title">
+                Reconstrucción y segmentación robusta de códigos QR dañados
+              </div>
+              <div class="project-tag">Visión por computadora</div>
+            </div>
+            <p class="project-desc">
+              Pipeline para limpiar, segmentar y reconstruir códigos QR afectados por ruido, manchas y dobleces usando
+              filtrado no lineal, operaciones morfológicas y modelado matemático de la reconstrucción.
+            </p>
+            <div class="tech-list">
+              <span class="tech">OpenCV</span>
+              <span class="tech">Procesamiento de imágenes</span>
+              <span class="tech">Morfología matemática</span>
+            </div>
+            <div class="project-links">
+              <a class="link" href="#" target="_blank">Repositorio</a>
+              <a class="link" href="#" target="_blank">Documento técnico</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-title-row">
+              <div class="project-title">
+                OCR especializado sin Tesseract para tablas numéricas
+              </div>
+              <div class="project-tag">OCR</div>
+            </div>
+            <p class="project-desc">
+              Modelo OCR con arquitectura tipo SATRN y pipeline de segmentación para capturar números en tablas industriales,
+              robusto a ruido, deformaciones y variaciones de escritura.
+            </p>
+            <div class="tech-list">
+              <span class="tech">PyTorch</span>
+              <span class="tech">SATRN</span>
+              <span class="tech">OCR</span>
+            </div>
+            <div class="project-links">
+              <a class="link" href="#" target="_blank">Repositorio</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-title-row">
+              <div class="project-title">
+                Extracción de coordenadas de componentes desde ODB++ / Gerber
+              </div>
+              <div class="project-tag">PCB · Automatización</div>
+            </div>
+            <p class="project-desc">
+              Herramienta en Python para leer archivos ODB++ y Gerber generados en KiCad, obtener coordenadas de componentes
+              y visualizar líneas y arcos internos/externos para análisis y manufactura.
+            </p>
+            <div class="tech-list">
+              <span class="tech">Python</span>
+              <span class="tech">KiCad</span>
+              <span class="tech">ODB++</span>
+              <span class="tech">Gerber</span>
+              <span class="tech">Matplotlib</span>
+            </div>
+            <div class="project-links">
+              <a class="link" href="#" target="_blank">Repositorio</a>
+              <a class="link" href="#" target="_blank">Ejemplo de visualización</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-title-row">
+              <div class="project-title">
+                Automatización de pick & place con RoboDK
+              </div>
+              <div class="project-tag">Robótica</div>
+            </div>
+            <p class="project-desc">
+              Sistema para organizar tareas de pick and place en matrices 9x12 con clasificación por color, asignación
+              dinámica de contenedores y visualización de pares pick/place mediante una interfaz gráfica.
+            </p>
+            <div class="tech-list">
+              <span class="tech">Python</span>
+              <span class="tech">RoboDK API</span>
+              <span class="tech">PySide2</span>
+            </div>
+            <div class="project-links">
+              <a class="link" href="#" target="_blank">Repositorio</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Columna derecha: Sobre mí, skills, contacto -->
+      <div class="right-column">
+        <section id="sobre-mi">
+          <h3>Sobre mí</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-item-header">
+                <div class="timeline-item-title">Ingeniería y análisis de datos</div>
+                <div class="timeline-item-badge">Industrial / Manufactura</div>
+              </div>
+              <div class="timeline-item-meta">
+                Experiencia integrando IA en procesos de calidad, trazabilidad y automatización.
+              </div>
+              <p>
+                He trabajado con datos reales de piso de producción: checklists dañados, códigos QR con ruido,
+                hojas escaneadas con variaciones y errores humanos, diseñando pipelines robustos desde el
+                preprocesamiento hasta indicadores como Pareto y análisis de causa raíz.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-item-header">
+                <div class="timeline-item-title">CAE, PCBs y automatización</div>
+                <div class="timeline-item-badge">Abaqus · FreeCAD · KiCad</div>
+              </div>
+              <div class="timeline-item-meta">
+                Generación de geometría paramétrica y flujos automatizados.
+              </div>
+              <p>
+                Desarrollo scripts para crear piezas paramétricas (leads, solder balls, BGAs) en Abaqus,
+                trabajar con archivos ODB++/Gerber de KiCad, y automatizar tareas de análisis y mallado.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills">
+          <h3>Skills</h3>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-title">Lenguajes</div>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">C</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">R</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-title">IA & Datos</div>
+              <div class="skill-tags">
+                <span class="skill-tag">Deep Learning</span>
+                <span class="skill-tag">Computer Vision</span>
+                <span class="skill-tag">OCR</span>
+                <span class="skill-tag">Segmentación</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-title">Herramientas</div>
+              <div class="skill-tags">
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">OpenCV</span>
+                <span class="skill-tag">Matplotlib</span>
+                <span class="skill-tag">Qt / PySide2</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-title">Industria / Ingeniería</div>
+              <div class="skill-tags">
+                <span class="skill-tag">Abaqus</span>
+                <span class="skill-tag">FreeCAD</span>
+                <span class="skill-tag">RoboDK</span>
+                <span class="skill-tag">KiCad · ODB++</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contacto">
+          <h3>Contacto</h3>
+          <p style="font-size:0.9rem; color:#d1d5db; margin-bottom:8px;">
+            ¿Te interesa colaborar, revisar el código o platicar sobre un proyecto?
+          </p>
+          <p style="font-size:0.9rem; margin-bottom:6px;">
+            📧 Email: <a class="link" href="mailto:TU.EMAIL@DOMINIO.COM">TU.EMAIL@DOMINIO.COM</a>
+          </p>
+          <p style="font-size:0.9rem; margin-bottom:6px;">
+            💼 LinkedIn: <a class="link" href="https://www.linkedin.com/in/TUUSUARIO" target="_blank">/in/TUUSUARIO</a>
+          </p>
+          <p style="font-size:0.9rem;">
+            🧪 GitHub: <a class="link" href="https://github.com/TUUSUARIO" target="_blank">@TUUSUARIO</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      &copy; <span id="year"></span> Eduardo · Desarrollado con GitHub Pages.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
